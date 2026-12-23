@@ -1,0 +1,28 @@
+
+# SEAM - AI Assistant Dependencies
+
+# AI and core utilities
+openai>=1.60.0
+python-dotenv>=1.0.1
+pydantic>=2.10.0
+rich>=13.9.0
+
+# Graphical interface
+kivy>=2.3.2
+
+# Computer vision
+opencv-python>=4.10.0.84
+numpy>=2.1.0
+
+# Audio processing
+sounddevice>=0.5.1
+soundfile>=0.13.1
+faster-whisper>=1.1.0
+
+# Voice generation and playback
+edge-tts>=7.0.0
+pygame-ce>=2.5.8
+# Web crawling and data extraction
+scrapy>=2.16.0
+
+websockets>=13.0

@@ -1,0 +1,39 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Virtual environments
+.venv/
+seam_env/
+venv/
+env/
+
+# Secrets and environment variables
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs and temporary files
+*.log
+.DS_Store
+
+# IDE settings
+.vscode/
+
+# Godot generated files
+.godot/
+
+# Build and export files
+build/
+dist/
+exports/
+
+# Audio recordings and generated responses
+voice/*.mp3
+voice/*.wav
