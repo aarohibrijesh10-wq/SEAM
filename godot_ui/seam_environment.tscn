@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b3ue067x36f33" path="res://scripts/seam_connection.gd" id="1_s3nhk"]
 [ext_resource type="Script" uid="uid://el7ghxob8xye" path="res://scripts/chat_ui.gd" id="2_rd4i4"]
+[ext_resource type="Script" uid="uid://cwqe5iuqagcix" path="res://scripts/auth_ui.gd" id="3_e4wc2"]
 
 [sub_resource type="Gradient" id="Gradient_fv0rt"]
 offsets = PackedFloat32Array(0, 0.35, 0.5340314, 0.60732985, 0.7, 0.7068063, 1)
@@ -24,8 +25,8 @@ color_ramp = SubResource("GradientTexture1D_e4wc2")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4jx6t"]
 transparency = 1
 shading_mode = 0
-vertex_color_use_as_albedo = true
-detail_enabled = true
+albedo_color = Color(0.72112703, 0.97069913, 0.9698153, 1)
+heightmap_enabled = true
 
 [sub_resource type="SphereMesh" id="SphereMesh_s3nhk"]
 material = SubResource("StandardMaterial3D_4jx6t")
@@ -34,10 +35,29 @@ height = 0.05
 
 [sub_resource type="Environment" id="Environment_pr3m7"]
 background_mode = 1
+background_color = Color(0, 0, 0.011764706, 1)
+background_energy_multiplier = 3.0
 glow_enabled = true
-glow_intensity = 2.24
-glow_bloom = 0.48
+glow_intensity = 1.17
+glow_strength = 1.14
+glow_bloom = 0.55
 glow_hdr_luminance_cap = 15.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4jx6t"]
+bg_color = Color(0.0627451, 0.09411765, 0.1254902, 0.62352943)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.080256365, 0.8044394, 0.7766697, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_left = 30.0
+expand_margin_top = 30.0
+expand_margin_right = 30.0
+expand_margin_bottom = 30.0
 
 [node name="SEAMEnvironment" type="Node3D" unique_id=359964917]
 script = ExtResource("1_s3nhk")
@@ -125,3 +145,83 @@ offset_top = 579.0
 offset_right = 1144.0
 offset_bottom = 639.0
 text = "◉"
+
+[node name="AuthRoot" type="Control" parent="UILayer" unique_id=1920800508]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 104.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_e4wc2")
+
+[node name="AuthPanel" type="Panel" parent="UILayer/AuthRoot" unique_id=670895664]
+custom_minimum_size = Vector2(480, 480)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.537
+anchor_top = 0.36200002
+anchor_right = 0.537
+anchor_bottom = 0.36200002
+offset_left = -317.472
+offset_top = -130.68001
+offset_right = 162.52802
+offset_bottom = 349.32
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_4jx6t")
+
+[node name="AuthLayout" type="VBoxContainer" parent="UILayer/AuthRoot/AuthPanel" unique_id=1438721225]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 41.0
+offset_right = 414.0
+offset_bottom = 404.0
+theme_override_constants/separation = 18
+alignment = 2
+
+[node name="WelcomeTitle" type="Label" parent="UILayer/AuthRoot/AuthPanel/AuthLayout" unique_id=581037773]
+layout_mode = 2
+text = "WELCOME"
+horizontal_alignment = 1
+
+[node name="WelcomeSubtitle" type="Label" parent="UILayer/AuthRoot/AuthPanel/AuthLayout" unique_id=1809936760]
+layout_mode = 2
+text = "Your intellegent companion awaits!"
+horizontal_alignment = 1
+
+[node name="UsernameInput" type="LineEdit" parent="UILayer/AuthRoot/AuthPanel/AuthLayout" unique_id=1092493492]
+custom_minimum_size = Vector2(350, 45)
+layout_mode = 2
+placeholder_text = "Enter your username"
+
+[node name="PasswordInput" type="LineEdit" parent="UILayer/AuthRoot/AuthPanel/AuthLayout" unique_id=1717306041]
+custom_minimum_size = Vector2(350, 45)
+layout_mode = 2
+placeholder_text = "Enter your password"
+secret = true
+
+[node name="ConfirmPasswordInput" type="LineEdit" parent="UILayer/AuthRoot/AuthPanel/AuthLayout" unique_id=832413736]
+custom_minimum_size = Vector2(350, 45)
+layout_mode = 2
+placeholder_text = "Confirm your password"
+secret = true
+
+[node name="SignInButton" type="Button" parent="UILayer/AuthRoot/AuthPanel/AuthLayout" unique_id=1698703380]
+custom_minimum_size = Vector2(350, 48)
+layout_mode = 2
+text = "SIGN IN
+"
+
+[node name="CreateAccountButton" type="Button" parent="UILayer/AuthRoot/AuthPanel/AuthLayout" unique_id=1057646211]
+custom_minimum_size = Vector2(350, 48)
+layout_mode = 2
+text = "Create an Account
+"
+
+[node name="StatusLabel" type="Label" parent="UILayer/AuthRoot/AuthPanel/AuthLayout" unique_id=1792866801]
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
